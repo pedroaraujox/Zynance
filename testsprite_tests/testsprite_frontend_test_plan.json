@@ -1,0 +1,745 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration with Valid Inputs",
+    "description": "Verify that a new user can successfully register with a valid email and password and is redirected to the dashboard.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration page."
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid email, display name, and password."
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is registered successfully and redirected to the dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user's data is isolated and no unauthorized access to other users' data."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Login with Correct Credentials",
+    "description": "Verify that existing users can log in with correct email and password and are redirected to the dashboard.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input a registered user's valid email and password."
+      },
+      {
+        "type": "action",
+        "description": "Click the login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm successful login and redirection to the dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify session persistence across browser refresh."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Login with Incorrect Credentials",
+    "description": "Verify that login fails with incorrect email or password and appropriate error messages display.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input unregistered email or incorrect password."
+      },
+      {
+        "type": "action",
+        "description": "Click the login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login fails and user is shown an error message about invalid credentials."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Secure Logout Functionality",
+    "description": "Verify that a logged-in user can log out securely and is redirected to the login page.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in with valid user credentials."
+      },
+      {
+        "type": "action",
+        "description": "Click the logout button."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is logged out and redirected to login page."
+      },
+      {
+        "type": "assertion",
+        "description": "Access restricted pages after logout should redirect to login."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Create a New Transaction",
+    "description": "Verify that a user can create a new transaction with valid inputs and it appears correctly in the transaction list.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in and navigate to the transactions page."
+      },
+      {
+        "type": "action",
+        "description": "Click 'Add Transaction' and fill the form with valid amount, description, category, type, and date."
+      },
+      {
+        "type": "action",
+        "description": "Submit the transaction form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the new transaction is saved and listed in recent transactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that the dashboard updates balance and charts accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Edit an Existing Transaction",
+    "description": "Verify that a user can edit an existing transaction and the updated data reflects correctly on all related views.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page and select an existing transaction."
+      },
+      {
+        "type": "action",
+        "description": "Edit transaction fields such as amount, category, or description."
+      },
+      {
+        "type": "action",
+        "description": "Submit the changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the transaction details are updated."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updates are reflected in the dashboard financial overview and charts."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Delete a Single Transaction",
+    "description": "Verify that a user can delete a single transaction and it is removed from all views and calculations.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page and select a transaction."
+      },
+      {
+        "type": "action",
+        "description": "Delete the selected transaction."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that the transaction is removed from the list."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard updates totals and charts accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Bulk Delete Transactions",
+    "description": "Verify that user can select multiple transactions and delete them at once with proper confirmation and UI feedback.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page and select multiple transactions using bulk selection."
+      },
+      {
+        "type": "action",
+        "description": "Click the bulk delete button and confirm the deletion action."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify selected transactions are removed from the list."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify related dashboard summaries and charts update correctly."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Transaction Form Validation",
+    "description": "Verify that invalid inputs in transaction creation or edit forms are correctly validated with user-friendly error messages.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transaction creation form."
+      },
+      {
+        "type": "action",
+        "description": "Input invalid data such as negative amounts, empty required fields, or invalid dates."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to submit the form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the form prevents submission."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate validation error messages are displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Search, Filter, and Sort Transactions",
+    "description": "Verify advanced search, filtering by date, amount range, category, and sorting by different fields work correctly and update the transaction list.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page."
+      },
+      {
+        "type": "action",
+        "description": "Perform search by description keyword."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify list only shows matching transactions."
+      },
+      {
+        "type": "action",
+        "description": "Apply filters by date range, category, and amount."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transactions displayed meet filter criteria."
+      },
+      {
+        "type": "action",
+        "description": "Sort transactions by date, amount, and category."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transactions order matches the sort selection."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Create Financial Goal",
+    "description": "Verify that a user can create a new financial goal with a unique name and target amount and that it's displayed on the goals page with progress indicators.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Goals page."
+      },
+      {
+        "type": "action",
+        "description": "Click 'Create New Goal' and fill in name and total amount."
+      },
+      {
+        "type": "action",
+        "description": "Submit the goal creation form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new goal is listed with zero progress initially."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Add Funds to a Financial Goal",
+    "description": "Verify that funds can be added to a financial goal and progress updates properly, ensuring the amountSaved does not exceed totalAmount.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select an existing goal on the goals page."
+      },
+      {
+        "type": "action",
+        "description": "Enter an amount to add that is less than or equal to remaining target."
+      },
+      {
+        "type": "action",
+        "description": "Submit fund addition."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the amountSaved is incremented correctly."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify progress bar updates visually."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to add funds exceeding remaining goal amount."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system prevents overfunding with proper error message."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Edit and Delete Financial Goals",
+    "description": "Verify that created financial goals can be edited and deleted, with updates reflected immediately.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select a goal to edit and update its name or total amount."
+      },
+      {
+        "type": "action",
+        "description": "Save changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the goal updates are reflected on the goals page."
+      },
+      {
+        "type": "action",
+        "description": "Select a goal for deletion and confirm deletion."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the goal is removed from the goals list."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Goal Completion Tracking",
+    "description": "Verify that when amountSaved equals totalAmount, the goal is marked as completed and visually distinguished.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Fund a goal until amountSaved equals totalAmount."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the goal is marked as completed."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify completed goals have distinct visual styles or indicators."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Dashboard Financial Overview Accuracy",
+    "description": "Verify that total balance, income, expenses, and recent transactions on the dashboard display accurate up-to-date financial information.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in and navigate to dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify total balance equals sum of income minus expenses."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify income and expense totals reflect transactions in the selected period."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify recent transactions list is accurate and ordered by date descending."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Dashboard Charts and AI Insights Display",
+    "description": "Verify cash flow bar chart, category pie chart, trend charts, and AI-powered insights are displayed correctly and update based on data.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to dashboard with populated data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify monthly income vs. expenses bar chart renders with correct values."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify expense distribution by category pie chart matches transaction data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify trend area and line charts display historical financial trends."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify AI financial insights panel displays meaningful recommendations."
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Analytics Page Filters and Charts Functionality",
+    "description": "Verify the analytics page applies date range and category filters correctly and updates all related charts and reports.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to analytics page."
+      },
+      {
+        "type": "action",
+        "description": "Select a custom date range and filter by one or more categories."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify financial summary statistics update accordingly."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm pie chart, line chart, and monthly comparisons reflect selected filters."
+      },
+      {
+        "type": "action",
+        "description": "Export reports in PDF and CSV formats."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify exported files contain accurate and complete data."
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Import Transactions from JSON and CSV",
+    "description": "Verify that transaction import feature accepts properly formatted JSON and CSV files, adds valid transactions to user data, and rejects invalid files with clear error messages.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to settings and open data import section."
+      },
+      {
+        "type": "action",
+        "description": "Upload valid JSON file with multiple transactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify imported transactions appear in the transaction list and dashboard updates."
+      },
+      {
+        "type": "action",
+        "description": "Upload invalid or malformed JSON/CSV files."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate error message is displayed and data is not imported."
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Export Transactions to JSON and CSV",
+    "description": "Verify that users can export their transaction data in JSON and CSV formats and files are properly formatted and complete.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to settings and open data export section."
+      },
+      {
+        "type": "action",
+        "description": "Export transactions as JSON and save file."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify JSON file contains complete transaction data matching user data."
+      },
+      {
+        "type": "action",
+        "description": "Export transactions as CSV and save file."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify CSV file is properly formatted and contains all transaction records."
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Reset All User Data",
+    "description": "Verify that user can reset their data completely via settings with confirmation prompts, and data is cleared from both local storage and backend.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to settings page."
+      },
+      {
+        "type": "action",
+        "description": "Initiate data reset and confirm the action."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that all user financial data, transactions, goals, and settings are cleared."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is shown a success notification and dashboard reflects empty state."
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Responsive UI Layout on Multiple Devices",
+    "description": "Verify that the UI layout adapts correctly and remains functional on mobile, tablet, and desktop screen sizes with no layout breakage.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the app on desktop, tablet, and mobile devices or simulators."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify layout components (header, sidebar, content) adjust correctly for each viewport size."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all buttons, forms, charts, and modals are fully accessible and usable."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify smooth animations and transitions work without performance degradation."
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Accessibility: Keyboard Navigation and ARIA Labels",
+    "description": "Verify that all interactive elements are accessible via keyboard and proper ARIA labels exist for screen readers.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate through the app using only keyboard (Tab, Shift+Tab, Enter, Space)."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify keyboard focus outlines on all actionable controls."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify modals and notifications are reachable and dismissible via keyboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify ARIA labels and roles are properly set on buttons, forms, and charts."
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Error Handling and User Feedback",
+    "description": "Verify that all errors such as network failures, invalid form submissions, and backend errors are properly caught and displayed as clear user-friendly messages.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate network disconnection and try to fetch transactions or submit data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate error notification is shown informing user of connectivity issues."
+      },
+      {
+        "type": "action",
+        "description": "Submit invalid forms to trigger validation errors."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify inline error messages appear near fields with invalid inputs."
+      },
+      {
+        "type": "action",
+        "description": "Simulate backend failures and verify global error handling mechanisms display retry or error UI."
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Data Persistence and Multi-user Data Isolation",
+    "description": "Verify user sessions persist across browser refreshes and that data is strictly isolated per user account.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as User A and add transactions."
+      },
+      {
+        "type": "action",
+        "description": "Log out and log in as User B."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify User B cannot see User A's transactions or goals."
+      },
+      {
+        "type": "action",
+        "description": "Refresh the browser while logged in."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify session persists and user remains logged in with consistent data."
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Initial Load and Navigation Performance",
+    "description": "Verify that initial page load time is under 3 seconds and page navigation time is under 1 second on average.",
+    "category": "performance",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Measure the time taken from app open to initial dashboard render."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify initial load time is less than 3 seconds."
+      },
+      {
+        "type": "action",
+        "description": "Navigate between pages: Dashboard, Transactions, Analytics, Goals, and Settings."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify each page renders within 1 second."
+      }
+    ]
+  },
+  {
+    "id": "TC026",
+    "title": "Handle Large Transaction Volumes",
+    "description": "Verify the application performance and UI stability when handling a large volume of transactions (e.g., 10,000+ entries).",
+    "category": "performance",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Import or create a large dataset of transactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transactions page loads and allows browsing without significant lag."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify filtering, sorting, and searching remain responsive."
+      }
+    ]
+  },
+  {
+    "id": "TC027",
+    "title": "UI Behavior Under Network Connectivity Issues",
+    "description": "Verify that when offline or experiencing poor network connectivity, the application informs the user and handles data operations gracefully.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Disable network connection or simulate offline mode."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to create or edit transactions and goals."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the app shows offline status and appropriate error or retry notifications."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify offline data is cached for later synchronization if supported."
+      }
+    ]
+  }
+]

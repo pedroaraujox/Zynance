@@ -1,0 +1,138 @@
+{
+  "tech_stack": [
+    "JavaScript",
+    "React 18.2.0",
+    "Vite 5.2.0",
+    "Firebase 12.3.0",
+    "Firestore",
+    "Firebase Auth",
+    "React Router DOM 6.23.1",
+    "Chart.js 4.5.0",
+    "Recharts 2.12.2",
+    "CSS3",
+    "React Icons 5.2.1",
+    "jsPDF 3.0.3",
+    "ESLint 8.57.0"
+  ],
+  "features": [
+    {
+      "name": "Authentication System",
+      "description": "Complete user authentication with registration, login, logout and session management using Firebase Auth and LocalStorage",
+      "files": [
+        "src/context/AuthContext.jsx",
+        "src/components/Auth/LoginForm.jsx",
+        "src/pages/Auth/Login.jsx",
+        "src/utils/storage.js"
+      ]
+    },
+    {
+      "name": "Transaction Management",
+      "description": "Full CRUD operations for financial transactions with filtering, sorting, search and bulk operations",
+      "files": [
+        "src/context/TransactionsContext.jsx",
+        "src/pages/Transactions/Transactions.jsx",
+        "src/components/forms/TransactionForm/TransactionForm.jsx",
+        "src/pages/Transactions/components/TransactionsTable/TransactionsTable.jsx"
+      ]
+    },
+    {
+      "name": "Financial Goals Management",
+      "description": "Create, edit, delete and track financial goals with progress monitoring and fund addition capabilities",
+      "files": [
+        "src/context/GoalsContext.jsx",
+        "src/pages/Goals/Goals.jsx",
+        "src/components/forms/GoalForm/GoalForm.jsx",
+        "src/components/forms/AddFundsForm/AddFundsForm.jsx",
+        "src/components/ui/GoalCard/GoalCard.jsx"
+      ]
+    },
+    {
+      "name": "Categories Management",
+      "description": "Manage transaction categories with default categories and custom category creation, editing and deletion",
+      "files": [
+        "src/context/CategoriesContext.jsx",
+        "src/pages/Settings/Settings.jsx"
+      ]
+    },
+    {
+      "name": "Dashboard and Analytics",
+      "description": "Financial overview dashboard with charts, insights, recent transactions and key metrics visualization",
+      "files": [
+        "src/pages/Dashboard/Dashboard.jsx",
+        "src/pages/Dashboard/components/CashFlowChart/CashFlowChart.jsx",
+        "src/pages/Dashboard/components/RecentTransactions/RecentTransactions.jsx",
+        "src/pages/Dashboard/components/InsightsPanel/InsightsPanel.jsx",
+        "src/components/ui/DashboardCard/DashboardCard.jsx"
+      ]
+    },
+    {
+      "name": "Charts and Visualization",
+      "description": "Multiple chart types for data visualization including pie charts, area charts, line charts and bar charts",
+      "files": [
+        "src/components/charts/PieChart/PieChart.jsx",
+        "src/components/charts/AreaChart/AreaChart.jsx",
+        "src/components/charts/LineChart/LineChart.jsx"
+      ]
+    },
+    {
+      "name": "Analytics Page",
+      "description": "Advanced financial analytics with filtering, trend analysis and detailed reporting capabilities",
+      "files": [
+        "src/pages/Analytics/Analytics.jsx"
+      ]
+    },
+    {
+      "name": "Settings and Configuration",
+      "description": "Application settings including data export/import, theme management, category management and data reset functionality",
+      "files": [
+        "src/pages/Settings/Settings.jsx",
+        "src/context/ThemeContext.jsx"
+      ]
+    },
+    {
+      "name": "Layout and Navigation",
+      "description": "Main application layout with responsive navigation, header and sidebar components",
+      "files": [
+        "src/components/layout/Layout.jsx",
+        "src/components/layout/Header.jsx"
+      ]
+    },
+    {
+      "name": "UI Components",
+      "description": "Reusable UI components including modals, search filters, notification system and form components",
+      "files": [
+        "src/components/ui/Modal/Modal.jsx",
+        "src/components/ui/SearchAndFilters/SearchAndFilters.jsx",
+        "src/components/NotificationSystem.jsx"
+      ]
+    },
+    {
+      "name": "Data Storage and Utilities",
+      "description": "Data persistence layer with LocalStorage operations, Firebase integration and utility functions for formatting",
+      "files": [
+        "src/utils/storage.js",
+        "src/utils/firestore.js",
+        "src/utils/formatters.js"
+      ]
+    },
+    {
+      "name": "Custom Hooks",
+      "description": "Custom React hooks for transaction operations and currency input handling",
+      "files": [
+        "src/hooks/useTransactions.js",
+        "src/hooks/useCurrencyInput.js"
+      ]
+    },
+    {
+      "name": "Firebase Data Connect Integration",
+      "description": "Generated SDK for Firebase Data Connect with PostgreSQL backend integration and TanStack Query hooks",
+      "files": [
+        "src/dataconnect-generated/index.js",
+        "src/dataconnect-generated/react/index.js",
+        "dataconnect/dataconnect.yaml",
+        "dataconnect/schema",
+        "dataconnect/example"
+      ]
+    }
+  ]
+}

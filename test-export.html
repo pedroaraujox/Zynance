@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Exportação - Gestor Financeiro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Teste de Funcionalidade de Exportação</h1>
+        
+        <div class="section">
+            <h2>Verificar Dados no localStorage</h2>
+            <button onclick="checkLocalStorage()">Verificar localStorage</button>
+            <div id="localStorage-status"></div>
+        </div>
+
+        <div class="section">
+            <h2>Testar Exportação</h2>
+            <button onclick="testExport()">Testar Exportação JSON</button>
+            <div id="export-status"></div>
+        </div>
+
+        <div class="section">
+            <h2>Adicionar Dados de Teste</h2>
+            <button onclick="addTestData()">Adicionar Transações de Teste</button>
+            <div id="test-data-status"></div>
+        </div>
+    </div>
+
+    <script>
+        // Chaves do localStorage
+        const STORAGE_KEYS = {
+            TRANSACTIONS: 'gestor_financeiro_transactions',
+            CATEGORIES: 'gestor_financeiro_categories',
+            GOALS: 'gestor_financeiro_goals',
+            RECURRING_TRANSACTIONS: 'gestor_financeiro_recurring_transactions',
+            CURRENT_USER: 'gestor_financeiro_current_user'
+        };
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function checkLocalStorage() {
+            const statusDiv = document.getElementById('localStorage-status');
+            let html = '<h3>Dados no localStorage:</h3>';
+            
+            Object.entries(STORAGE_KEYS).forEach(([key, storageKey]) => {
+                const data = localStorage.getItem(storageKey);
+                if (data) {
+                    try {
+                        const parsed = JSON.parse(data);
+                        html += `<h4>${key}:</h4><pre>${JSON.stringify(parsed, null, 2)}</pre>`;
+                    } catch (e) {
+                        html += `<h4>${key}:</h4><p>Erro ao parsear: ${e.message}</p>`;
+                    }
+                } else {
+                    html += `<h4>${key}:</h4><p>Não encontrado</p>`;
+                }
+            });
+            
+            statusDiv.innerHTML = html;
+        }
+
+        function testExport() {
+            try {
+                // Simular a função de exportação
+                const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+                const categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || '[]');
+                const goals = JSON.parse(localStorage.getItem(STORAGE_KEYS.GOALS) || '[]');
+                const recurringTransactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECURRING_TRANSACTIONS) || '[]');
+
+                const data = {
+                    transactions,
+                    recurringTransactions,
+                    goals,
+                    categories,
+                    exportDate: new Date().toISOString(),
+                    version: '1.0'
+                };
+
+                console.log('Dados para exportação:', data);
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const link = document.createElement('a');
+                
+                if (link.download !== undefined) {
+                    const url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', `backup-gestor-financeiro-${new Date().toISOString().split('T')[0]}.json`);
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    
+                    showStatus('export-status', 'Exportação realizada com sucesso!', 'success');
+                } else {
+                    showStatus('export-status', 'Navegador não suporta download automático', 'error');
+                }
+            } catch (error) {
+                showStatus('export-status', `Erro na exportação: ${error.message}`, 'error');
+                console.error('Erro na exportação:', error);
+            }
+        }
+
+        function addTestData() {
+            try {
+                // Adicionar categorias de teste
+                const testCategories = [
+                    { id: 'cat1', name: 'Alimentação', color: '#FF6B6B' },
+                    { id: 'cat2', name: 'Transporte', color: '#4ECDC4' },
+                    { id: 'cat3', name: 'Lazer', color: '#45B7D1' }
+                ];
+
+                // Adicionar transações de teste
+                const testTransactions = [
+                    {
+                        id: 'trans1',
+                        description: 'Almoço no restaurante',
+                        amount: 50.00,
+                        type: 'despesa',
+                        categoryId: 'cat1',
+                        date: new Date().toISOString().split('T')[0],
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'trans2',
+                        description: 'Salário',
+                        amount: 3000.00,
+                        type: 'receita',
+                        categoryId: 'cat3',
+                        date: new Date().toISOString().split('T')[0],
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+
+                // Salvar no localStorage
+                localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(testCategories));
+                localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(testTransactions));
+                localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify([]));
+                localStorage.setItem(STORAGE_KEYS.RECURRING_TRANSACTIONS, JSON.stringify([]));
+
+                showStatus('test-data-status', 'Dados de teste adicionados com sucesso!', 'success');
+            } catch (error) {
+                showStatus('test-data-status', `Erro ao adicionar dados de teste: ${error.message}`, 'error');
+            }
+        }
+
+        // Verificar dados ao carregar a página
+        window.onload = function() {
+            checkLocalStorage();
+        };
+    </script>
+</body>
+</html>

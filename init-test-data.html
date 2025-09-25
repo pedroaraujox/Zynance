@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Test Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .info {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Initialize Test Data for Gestor Financeiro</h1>
+        
+        <div class="info">
+            <h3>Test Users that will be created:</h3>
+            <ul>
+                <li><strong>user@example.com</strong> - Password: correct_password</li>
+                <li><strong>testuser@example.com</strong> - Password: TestPassword123!</li>
+            </ul>
+        </div>
+
+        <button onclick="initializeTestData()">Initialize Test Data</button>
+        <button onclick="clearAllData()">Clear All Data</button>
+        <button onclick="checkCurrentData()">Check Current Data</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function hashPassword(password) {
+            return btoa(password + 'salt_key_mvp');
+        }
+
+        function getDefaultCategories() {
+            return [
+                { id: generateUUID(), name: 'Alimentação', type: 'expense', color: '#FF6B6B' },
+                { id: generateUUID(), name: 'Transporte', type: 'expense', color: '#4ECDC4' },
+                { id: generateUUID(), name: 'Moradia', type: 'expense', color: '#45B7D1' },
+                { id: generateUUID(), name: 'Saúde', type: 'expense', color: '#96CEB4' },
+                { id: generateUUID(), name: 'Educação', type: 'expense', color: '#FFEAA7' },
+                { id: generateUUID(), name: 'Lazer', type: 'expense', color: '#DDA0DD' },
+                { id: generateUUID(), name: 'Salário', type: 'income', color: '#00B894' },
+                { id: generateUUID(), name: 'Freelance', type: 'income', color: '#00CEC9' },
+                { id: generateUUID(), name: 'Investimentos', type: 'income', color: '#6C5CE7' }
+            ];
+        }
+
+        function initializeTestData() {
+            try {
+                const users = {};
+                const allUserData = {};
+
+                // Test user 1: for TC002 login test
+                const userId1 = generateUUID();
+                const user1 = {
+                    id: userId1,
+                    name: 'Test User',
+                    email: 'user@example.com',
+                    password: hashPassword('correct_password'),
+                    createdAt: new Date().toISOString()
+                };
+                users['user@example.com'] = user1;
+                allUserData[userId1] = {
+                    transactions: [],
+                    categories: getDefaultCategories(),
+                    goals: [],
+                    recurringTransactions: []
+                };
+
+                // Test user 2: for other tests
+                const userId2 = generateUUID();
+                const user2 = {
+                    id: userId2,
+                    name: 'Test User',
+                    email: 'testuser@example.com',
+                    password: hashPassword('TestPassword123!'),
+                    createdAt: new Date().toISOString()
+                };
+                users['testuser@example.com'] = user2;
+                allUserData[userId2] = {
+                    transactions: [],
+                    categories: getDefaultCategories(),
+                    goals: [],
+                    recurringTransactions: []
+                };
+
+                // Save to localStorage
+                localStorage.setItem('financial_app_users', JSON.stringify(users));
+                localStorage.setItem('financial_app_user_data', JSON.stringify(allUserData));
+
+                document.getElementById('result').innerHTML = `
+                    <div class="success">
+                        ✅ Test data initialized successfully!<br>
+                        Created users: user@example.com and testuser@example.com<br>
+                        You can now run the TestSprite tests.
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <div class="error">
+                        ❌ Error initializing test data: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function clearAllData() {
+            localStorage.removeItem('financial_app_users');
+            localStorage.removeItem('financial_app_user_data');
+            localStorage.removeItem('financial_app_current_user');
+            
+            document.getElementById('result').innerHTML = `
+                <div class="success">
+                    ✅ All data cleared from localStorage.
+                </div>
+            `;
+        }
+
+        function checkCurrentData() {
+            const users = localStorage.getItem('financial_app_users');
+            const userData = localStorage.getItem('financial_app_user_data');
+            const currentUser = localStorage.getItem('financial_app_current_user');
+
+            let result = '<h3>Current localStorage Data:</h3>';
+            
+            if (users) {
+                const parsedUsers = JSON.parse(users);
+                result += `<strong>Users:</strong> ${Object.keys(parsedUsers).join(', ')}<br>`;
+            } else {
+                result += '<strong>Users:</strong> None<br>';
+            }
+
+            if (currentUser) {
+                result += `<strong>Current User:</strong> ${currentUser}<br>`;
+            } else {
+                result += '<strong>Current User:</strong> None<br>';
+            }
+
+            if (userData) {
+                const parsedUserData = JSON.parse(userData);
+                result += `<strong>User Data Keys:</strong> ${Object.keys(parsedUserData).length} users<br>`;
+            } else {
+                result += '<strong>User Data:</strong> None<br>';
+            }
+
+            document.getElementById('result').innerHTML = result;
+        }
+
+        // Check data on page load
+        window.onload = function() {
+            checkCurrentData();
+        };
+    </script>
+</body>
+</html>

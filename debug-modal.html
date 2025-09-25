@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Modal - Gestor Financeiro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 300px;
+        }
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .test-table th, .test-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .test-table th {
+            background-color: #f2f2f2;
+        }
+        .edit-btn {
+            background: #28a745;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .delete-btn {
+            background: #dc3545;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Debug Modal e Transações</h1>
+        
+        <div class="section">
+            <h2>1. Verificar localStorage</h2>
+            <button onclick="checkLocalStorage()">Verificar Dados</button>
+            <div id="localStorage-status"></div>
+        </div>
+
+        <div class="section">
+            <h2>2. Simular Tabela de Transações</h2>
+            <button onclick="createTestTable()">Criar Tabela de Teste</button>
+            <div id="test-table-container"></div>
+        </div>
+
+        <div class="section">
+            <h2>3. Testar Modal</h2>
+            <button onclick="testModal()">Abrir Modal de Teste</button>
+            <div id="modal-status"></div>
+        </div>
+
+        <div class="section">
+            <h2>4. Console de Debug</h2>
+            <div id="debug-console"></div>
+        </div>
+    </div>
+
+    <!-- Modal de teste -->
+    <div id="test-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%;">
+            <h3>Modal de Teste</h3>
+            <p>Este é um modal de teste para verificar a funcionalidade.</p>
+            <button onclick="closeTestModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Chaves do localStorage
+        const STORAGE_KEYS = {
+            TRANSACTIONS: 'gestor_financeiro_transactions',
+            CATEGORIES: 'gestor_financeiro_categories',
+            GOALS: 'gestor_financeiro_goals',
+            RECURRING_TRANSACTIONS: 'gestor_financeiro_recurring_transactions',
+            CURRENT_USER: 'gestor_financeiro_current_user'
+        };
+
+        function log(message) {
+            const debugConsole = document.getElementById('debug-console');
+            const timestamp = new Date().toLocaleTimeString();
+            debugConsole.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            console.log(message);
+        }
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function checkLocalStorage() {
+            log('Verificando localStorage...');
+            const statusDiv = document.getElementById('localStorage-status');
+            let html = '<h3>Dados no localStorage:</h3>';
+            
+            Object.entries(STORAGE_KEYS).forEach(([key, storageKey]) => {
+                const data = localStorage.getItem(storageKey);
+                if (data) {
+                    try {
+                        const parsed = JSON.parse(data);
+                        html += `<h4>${key} (${Array.isArray(parsed) ? parsed.length : 'object'} items):</h4><pre>${JSON.stringify(parsed, null, 2)}</pre>`;
+                        log(`${key}: ${Array.isArray(parsed) ? parsed.length : 1} items encontrados`);
+                    } catch (e) {
+                        html += `<h4>${key}:</h4><p>Erro ao parsear: ${e.message}</p>`;
+                        log(`Erro ao parsear ${key}: ${e.message}`);
+                    }
+                } else {
+                    html += `<h4>${key}:</h4><p>Não encontrado</p>`;
+                    log(`${key}: Não encontrado`);
+                }
+            });
+            
+            statusDiv.innerHTML = html;
+        }
+
+        function createTestTable() {
+            log('Criando tabela de teste...');
+            const container = document.getElementById('test-table-container');
+            
+            // Buscar transações do localStorage
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || '[]');
+            
+            if (transactions.length === 0) {
+                container.innerHTML = '<p>Nenhuma transação encontrada. Adicione dados de teste primeiro.</p>';
+                log('Nenhuma transação encontrada');
+                return;
+            }
+
+            let tableHtml = `
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Data</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            transactions.forEach((transaction, index) => {
+                const category = categories.find(c => c.id === transaction.categoryId);
+                const categoryName = category ? category.name : 'Outro';
+                
+                tableHtml += `
+                    <tr>
+                        <td>${transaction.description}</td>
+                        <td>${new Date(transaction.date).toLocaleDateString('pt-BR')}</td>
+                        <td>${categoryName}</td>
+                        <td>R$ ${transaction.amount.toFixed(2)}</td>
+                        <td>
+                            <button class="edit-btn" onclick="testEdit(${index})">Editar</button>
+                            <button class="delete-btn" onclick="testDelete(${index})">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHtml += '</tbody></table>';
+            container.innerHTML = tableHtml;
+            log(`Tabela criada com ${transactions.length} transações`);
+        }
+
+        function testEdit(index) {
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const transaction = transactions[index];
+            
+            log(`Testando edição da transação: ${transaction.description}`);
+            
+            // Simular o que acontece quando clicamos em editar
+            console.log('Dados da transação para edição:', transaction);
+            
+            // Verificar se o modal seria aberto
+            testModal();
+            
+            showStatus('modal-status', `Editando transação: ${transaction.description}`, 'info');
+        }
+
+        function testDelete(index) {
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const transaction = transactions[index];
+            
+            log(`Testando exclusão da transação: ${transaction.description}`);
+            
+            if (confirm(`Tem certeza que deseja excluir "${transaction.description}"?`)) {
+                log('Usuário confirmou a exclusão');
+            } else {
+                log('Usuário cancelou a exclusão');
+            }
+        }
+
+        function testModal() {
+            log('Abrindo modal de teste...');
+            const modal = document.getElementById('test-modal');
+            modal.style.display = 'block';
+            showStatus('modal-status', 'Modal aberto com sucesso!', 'success');
+        }
+
+        function closeTestModal() {
+            log('Fechando modal de teste...');
+            const modal = document.getElementById('test-modal');
+            modal.style.display = 'none';
+            showStatus('modal-status', 'Modal fechado', 'info');
+        }
+
+        // Adicionar dados de teste se não existirem
+        function addTestDataIfNeeded() {
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            
+            if (transactions.length === 0) {
+                log('Adicionando dados de teste...');
+                
+                const testCategories = [
+                    { id: 'cat1', name: 'Alimentação', color: '#FF6B6B' },
+                    { id: 'cat2', name: 'Transporte', color: '#4ECDC4' },
+                    { id: 'cat3', name: 'Lazer', color: '#45B7D1' }
+                ];
+
+                const testTransactions = [
+                    {
+                        id: 'trans1',
+                        description: 'Almoço no restaurante',
+                        amount: 50.00,
+                        type: 'despesa',
+                        categoryId: 'cat1',
+                        date: new Date().toISOString().split('T')[0],
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'trans2',
+                        description: 'Salário',
+                        amount: 3000.00,
+                        type: 'receita',
+                        categoryId: 'cat3',
+                        date: new Date().toISOString().split('T')[0],
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+
+                localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(testCategories));
+                localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(testTransactions));
+                
+                log('Dados de teste adicionados');
+            }
+        }
+
+        // Inicializar ao carregar a página
+        window.onload = function() {
+            log('Página carregada');
+            addTestDataIfNeeded();
+            checkLocalStorage();
+        };
+
+        // Capturar erros JavaScript
+        window.onerror = function(message, source, lineno, colno, error) {
+            log(`ERRO JavaScript: ${message} em ${source}:${lineno}`);
+            return false;
+        };
+    </script>
+</body>
+</html>

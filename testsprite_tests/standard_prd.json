@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "project": "Gestor Financeiro",
+    "date": "2025-09-13",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "Gestor Financeiro is a responsive web application built with React that enables users to intuitively manage their personal finances. It offers comprehensive financial control capabilities including transaction management, expense analysis, savings goals, and report generation with a clean user interface.",
+  "core_goals": [
+    "Enable effective personal financial management",
+    "Provide meaningful insights into spending patterns",
+    "Support the creation and tracking of financial goals",
+    "Ensure an intuitive and responsive user interface across devices",
+    "Support multi-user environment with isolated data",
+    "Offer robust data import/export and backup options"
+  ],
+  "key_features": [
+    "User authentication with email/password including registration and secure logout",
+    "Dashboard displaying total balance, income and expenses, recent transactions, and AI-powered financial insights",
+    "Full CRUD operations for financial transactions with advanced search, filtering, sorting and bulk operations",
+    "Comprehensive analytics with detailed financial summaries, category-wise expense charts, trend analysis and monthly comparisons",
+    "Financial goals management including creation, progress tracking, fund addition, simulation, and editing/deletion",
+    "Configuration options for managing categories, theme switching, data import/export, and full data reset",
+    "Mobile-first responsive design with smooth animations, notification system, modals, and accessibility support"
+  ],
+  "user_flow_summary": [
+    "User accesses app and completes login or registration flow, then is redirected to dashboard",
+    "User navigates to transactions page, adds a new transaction via a form, then transaction is saved and listed",
+    "User creates a financial goal with name and target amount, monitors progress, and adds funds towards the goal",
+    "User explores analytics page selecting custom periods, filtering by categories, viewing charts and exporting reports"
+  ],
+  "validation_criteria": [
+    "Initial load time under 3 seconds and page navigation under 1 second",
+    "Responsive UI with proper layout on mobile, tablet, and desktop",
+    "All CRUD operations for transactions and goals work correctly with validated inputs",
+    "Financial calculations are accurate and consistent",
+    "User sessions persist across visits, data isolation per user enforced",
+    "All exported and imported data conform to specified formats (JSON/CSV)",
+    "Basic accessibility standards met including ARIA labels and keyboard navigation support",
+    "Robust error handling and clear user feedback for actions"
+  ],
+  "code_summary": {
+    "project_name": "Gestor Financeiro",
+    "project_type": "frontend",
+    "tech_stack": {
+      "frontend": {
+        "framework": "React 18.2.0",
+        "build_tool": "Vite 5.2.0",
+        "routing": "React Router DOM 6.23.1",
+        "styling": "CSS Modules + Custom CSS",
+        "icons": "React Icons 5.2.1",
+        "charts": [
+          "Chart.js 4.5.0",
+          "React-ChartJS-2 5.3.0",
+          "Recharts 2.12.2"
+        ],
+        "pdf_generation": [
+          "jsPDF 3.0.3",
+          "jsPDF-AutoTable 5.0.2"
+        ],
+        "utilities": [
+          "UUID 13.0.0"
+        ]
+      },
+      "backend": {
+        "database": "Firebase Firestore",
+        "authentication": "Firebase Auth",
+        "data_connect": "Firebase Data Connect with PostgreSQL",
+        "storage": "LocalStorage (MVP) + Firebase integration"
+      },
+      "development": {
+        "linting": "ESLint 8.57.0",
+        "dev_server": "Vite Dev Server",
+        "port": 5174
+      }
+    },
+    "features": {
+      "authentication": {
+        "login": "Email/password authentication",
+        "registration": "User registration with validation",
+        "logout": "Secure logout functionality",
+        "user_management": "Multi-user support with isolated data"
+      },
+      "dashboard": {
+        "financial_overview": "Total balance, income, expenses display",
+        "cash_flow_chart": "Monthly income vs expenses bar chart",
+        "recent_transactions": "Latest transactions list",
+        "insights_panel": "AI-powered financial insights and recommendations",
+        "category_pie_chart": "Expense distribution by category",
+        "trend_charts": "Area and line charts for financial trends"
+      },
+      "transactions": {
+        "crud_operations": "Create, read, update, delete transactions",
+        "search_and_filter": "Advanced search with multiple filters",
+        "categories": "Customizable transaction categories",
+        "types": "Income (receita) and expense (despesa) types",
+        "date_range_filter": "Filter by date ranges",
+        "amount_filter": "Filter by amount ranges",
+        "sorting": "Sort by date, amount, category",
+        "bulk_operations": "Mass delete and export functionality"
+      },
+      "analytics": {
+        "financial_summary": "Comprehensive financial statistics",
+        "expense_by_category": "Pie chart showing expense distribution",
+        "expense_trends": "Line chart showing spending trends over time",
+        "income_vs_expense": "Comparative analysis charts",
+        "monthly_comparison": "Month-over-month comparison",
+        "category_trends": "Category-specific trend analysis",
+        "period_filters": "Custom date range analysis"
+      },
+      "goals": {
+        "goal_creation": "Create financial savings goals",
+        "progress_tracking": "Visual progress indicators",
+        "fund_addition": "Add funds to goals",
+        "goal_simulation": "Calculate time to reach goals",
+        "goal_management": "Edit and delete goals",
+        "completion_tracking": "Mark goals as completed"
+      },
+      "settings": {
+        "category_management": "Add, edit, delete custom categories",
+        "data_export": "Export transactions to JSON/CSV",
+        "data_import": "Import transactions from files",
+        "data_reset": "Clear all user data",
+        "theme_settings": "Light/dark theme support",
+        "user_preferences": "Customizable app settings"
+      },
+      "ui_ux": {
+        "responsive_design": "Mobile-first responsive layout",
+        "animations": "Smooth CSS animations and transitions",
+        "notifications": "Toast notification system",
+        "modals": "Reusable modal components",
+        "loading_states": "Loading indicators and states",
+        "error_handling": "Comprehensive error handling",
+        "accessibility": "ARIA labels and keyboard navigation"
+      }
+    },
+    "architecture": {
+      "state_management": {
+        "contexts": [
+          "AuthContext - User authentication and session management",
+          "TransactionsContext - Transaction CRUD and filtering",
+          "CategoriesContext - Category management",
+          "GoalsContext - Financial goals management",
+          "ThemeContext - UI theme management"
+        ],
+        "hooks": [
+          "useTransactions - Transaction operations",
+          "useCurrencyInput - Currency formatting and validation"
+        ]
+      },
+      "components": {
+        "layout": [
+          "Header - Navigation and user menu",
+          "Sidebar - Mobile navigation menu",
+          "Layout - Main app layout wrapper"
+        ],
+        "ui": [
+          "Modal - Reusable modal component",
+          "DashboardCard - Dashboard metric cards",
+          "GoalCard - Goal display and management",
+          "SearchAndFilters - Advanced filtering component"
+        ],
+        "forms": [
+          "TransactionForm - Add/edit transactions",
+          "GoalForm - Create/edit goals",
+          "AddFundsForm - Add funds to goals"
+        ],
+        "charts": [
+          "PieChart - Category distribution",
+          "AreaChart - Trend visualization",
+          "LineChart - Time series data",
+          "CashFlowChart - Income vs expenses"
+        ]
+      },
+      "pages": [
+        "Dashboard - Main overview page",
+        "Transactions - Transaction management",
+        "Analytics - Financial analysis and reports",
+        "Goals - Financial goals management",
+        "Settings - App configuration and data management"
+      ],
+      "utils": [
+        "firestore.js - Firebase Firestore operations",
+        "storage.js - LocalStorage operations with multi-user support",
+        "formatters.js - Currency and date formatting utilities"
+      ]
+    },
+    "data_models": {
+      "transaction": {
+        "id": "string (UUID)",
+        "userId": "string",
+        "type": "string (receita|despesa)",
+        "amount": "number",
+        "description": "string",
+        "categoryId": "string",
+        "date": "string (ISO date)",
+        "createdAt": "string (ISO datetime)",
+        "updatedAt": "string (ISO datetime)"
+      },
+      "goal": {
+        "id": "string (UUID)",
+        "userId": "string",
+        "name": "string",
+        "totalAmount": "number",
+        "amountSaved": "number",
+        "createdAt": "string (ISO datetime)",
+        "updatedAt": "string (ISO datetime)"
+      },
+      "category": {
+        "id": "string (UUID)",
+        "name": "string",
+        "type": "string (receita|despesa|both)"
+      },
+      "user": {
+        "id": "string",
+        "email": "string",
+        "displayName": "string",
+        "createdAt": "string (ISO datetime)"
+      }
+    },
+    "key_functionalities": [
+      "Multi-user financial management system",
+      "Real-time transaction tracking and categorization",
+      "Advanced financial analytics and reporting",
+      "Goal-based savings tracking",
+      "Data import/export capabilities",
+      "Responsive design for mobile and desktop",
+      "Firebase integration with offline LocalStorage fallback",
+      "Comprehensive search and filtering system",
+      "Visual data representation with multiple chart types",
+      "User authentication and session management"
+    ],
+    "testing_considerations": {
+      "critical_paths": [
+        "User authentication flow",
+        "Transaction CRUD operations",
+        "Financial calculations and analytics",
+        "Goal progress tracking",
+        "Data export/import functionality",
+        "Mobile responsive behavior"
+      ],
+      "edge_cases": [
+        "Empty data states",
+        "Large transaction volumes",
+        "Invalid input handling",
+        "Network connectivity issues",
+        "Browser compatibility",
+        "Data persistence across sessions"
+      ]
+    }
+  }
+}

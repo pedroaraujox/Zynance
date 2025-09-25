@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Transações - Gestor Financeiro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .edit-btn {
+            background: #28a745;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .delete-btn {
+            background: #dc3545;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-height: 300px;
+        }
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .test-table th, .test-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .test-table th {
+            background-color: #f2f2f2;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .type-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #007bff;
+            background: white;
+            color: #007bff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .type-btn.active {
+            background: #007bff;
+            color: white;
+        }
+        .debug-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Debug Transações - Teste de Edição</h1>
+        
+        <div class="section">
+            <h2>1. Estado Atual dos Dados</h2>
+            <button onclick="checkData()">Verificar Dados</button>
+            <div id="data-status"></div>
+        </div>
+
+        <div class="section">
+            <h2>2. Tabela de Transações com Botões de Edição</h2>
+            <button onclick="createTransactionTable()">Criar Tabela</button>
+            <div id="transaction-table-container"></div>
+        </div>
+
+        <div class="section">
+            <h2>3. Debug do Fluxo de Edição</h2>
+            <div id="edit-debug"></div>
+        </div>
+
+        <div class="section">
+            <h2>4. Console de Eventos</h2>
+            <div id="event-console"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Editar Transação</h3>
+            <form id="edit-form">
+                <div class="type-selector">
+                    <button type="button" class="type-btn" id="type-despesa" onclick="setType('despesa')">Despesa</button>
+                    <button type="button" class="type-btn" id="type-receita" onclick="setType('receita')">Receita</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-description">Descrição</label>
+                    <input type="text" id="edit-description" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-amount">Valor</label>
+                    <input type="text" id="edit-amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-date">Data</label>
+                    <input type="date" id="edit-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-category">Categoria</label>
+                    <select id="edit-category" required>
+                        <option value="">Selecione uma categoria</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" onclick="closeModal()">Cancelar</button>
+                    <button type="submit">Salvar</button>
+                </div>
+            </form>
+
+            <div class="debug-section">
+                <h4>Debug Info:</h4>
+                <div id="modal-debug"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chaves do localStorage
+        const STORAGE_KEYS = {
+            TRANSACTIONS: 'gestor_financeiro_transactions',
+            CATEGORIES: 'gestor_financeiro_categories',
+            GOALS: 'gestor_financeiro_goals',
+            RECURRING_TRANSACTIONS: 'gestor_financeiro_recurring_transactions',
+            CURRENT_USER: 'gestor_financeiro_current_user'
+        };
+
+        let currentEditingTransaction = null;
+        let currentType = 'despesa';
+
+        function log(message) {
+            const eventConsole = document.getElementById('event-console');
+            const timestamp = new Date().toLocaleTimeString();
+            eventConsole.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            console.log(message);
+        }
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function checkData() {
+            log('Verificando dados no localStorage...');
+            const statusDiv = document.getElementById('data-status');
+            let html = '<h3>Dados Disponíveis:</h3>';
+            
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || '[]');
+            
+            html += `<p><strong>Transações:</strong> ${transactions.length} encontradas</p>`;
+            html += `<p><strong>Categorias:</strong> ${categories.length} encontradas</p>`;
+            
+            if (transactions.length > 0) {
+                html += '<h4>Primeira transação:</h4>';
+                html += `<pre>${JSON.stringify(transactions[0], null, 2)}</pre>`;
+            }
+            
+            statusDiv.innerHTML = html;
+            log(`Dados verificados: ${transactions.length} transações, ${categories.length} categorias`);
+        }
+
+        function createTransactionTable() {
+            log('Criando tabela de transações...');
+            const container = document.getElementById('transaction-table-container');
+            
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || '[]');
+            
+            if (transactions.length === 0) {
+                container.innerHTML = '<p>Nenhuma transação encontrada. <button onclick="addTestData()">Adicionar Dados de Teste</button></p>';
+                return;
+            }
+
+            let tableHtml = `
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Data</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            transactions.forEach((transaction, index) => {
+                const category = categories.find(c => c.id === transaction.categoryId);
+                const categoryName = category ? category.name : 'Não encontrada';
+                
+                tableHtml += `
+                    <tr>
+                        <td>${transaction.id}</td>
+                        <td>${transaction.description}</td>
+                        <td>${transaction.type}</td>
+                        <td>R$ ${transaction.amount.toFixed(2)}</td>
+                        <td>${new Date(transaction.date).toLocaleDateString('pt-BR')}</td>
+                        <td>${categoryName}</td>
+                        <td>
+                            <button class="edit-btn" onclick="handleEdit(${index})">Editar</button>
+                            <button class="delete-btn" onclick="handleDelete(${index})">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHtml += '</tbody></table>';
+            container.innerHTML = tableHtml;
+            log(`Tabela criada com ${transactions.length} transações`);
+        }
+
+        function handleEdit(index) {
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const transaction = transactions[index];
+            
+            log(`Iniciando edição da transação: ${transaction.description} (ID: ${transaction.id})`);
+            
+            // Simular o que acontece no componente React
+            currentEditingTransaction = transaction;
+            
+            // Debug info
+            const debugDiv = document.getElementById('edit-debug');
+            debugDiv.innerHTML = `
+                <div class="debug-section">
+                    <h4>Fluxo de Edição Iniciado:</h4>
+                    <p><strong>1. handleEdit chamado com índice:</strong> ${index}</p>
+                    <p><strong>2. Transação selecionada:</strong></p>
+                    <pre>${JSON.stringify(transaction, null, 2)}</pre>
+                    <p><strong>3. setEditingTransaction executado</strong></p>
+                    <p><strong>4. handleOpenModal executado</strong></p>
+                    <p><strong>5. Modal deve abrir agora...</strong></p>
+                </div>
+            `;
+            
+            // Abrir modal
+            openModal(transaction);
+        }
+
+        function openModal(transaction = null) {
+            log('Abrindo modal...');
+            const modal = document.getElementById('edit-modal');
+            const modalTitle = document.getElementById('modal-title');
+            
+            if (transaction) {
+                modalTitle.textContent = 'Editar Transação';
+                populateForm(transaction);
+                log(`Modal aberto para edição: ${transaction.description}`);
+            } else {
+                modalTitle.textContent = 'Nova Transação';
+                clearForm();
+                log('Modal aberto para nova transação');
+            }
+            
+            modal.style.display = 'block';
+            
+            // Debug info no modal
+            const modalDebug = document.getElementById('modal-debug');
+            modalDebug.innerHTML = `
+                <p><strong>Modal State:</strong> Aberto</p>
+                <p><strong>Editing Transaction:</strong> ${transaction ? 'Sim' : 'Não'}</p>
+                <p><strong>Transaction ID:</strong> ${transaction ? transaction.id : 'N/A'}</p>
+                <p><strong>Timestamp:</strong> ${new Date().toLocaleTimeString()}</p>
+            `;
+        }
+
+        function populateForm(transaction) {
+            log('Preenchendo formulário com dados da transação...');
+            
+            // Definir tipo
+            setType(transaction.type);
+            
+            // Preencher campos
+            document.getElementById('edit-description').value = transaction.description;
+            document.getElementById('edit-amount').value = transaction.amount.toFixed(2);
+            document.getElementById('edit-date').value = transaction.date;
+            
+            // Preencher categorias
+            populateCategories();
+            document.getElementById('edit-category').value = transaction.categoryId;
+            
+            log('Formulário preenchido com sucesso');
+        }
+
+        function populateCategories() {
+            const categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || '[]');
+            const select = document.getElementById('edit-category');
+            
+            select.innerHTML = '<option value="">Selecione uma categoria</option>';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                select.appendChild(option);
+            });
+        }
+
+        function setType(type) {
+            currentType = type;
+            document.getElementById('type-despesa').classList.toggle('active', type === 'despesa');
+            document.getElementById('type-receita').classList.toggle('active', type === 'receita');
+            log(`Tipo definido como: ${type}`);
+        }
+
+        function clearForm() {
+            document.getElementById('edit-description').value = '';
+            document.getElementById('edit-amount').value = '';
+            document.getElementById('edit-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('edit-category').value = '';
+            setType('despesa');
+            populateCategories();
+        }
+
+        function closeModal() {
+            log('Fechando modal...');
+            const modal = document.getElementById('edit-modal');
+            modal.style.display = 'none';
+            currentEditingTransaction = null;
+        }
+
+        function handleDelete(index) {
+            const transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS) || '[]');
+            const transaction = transactions[index];
+            
+            log(`Tentativa de exclusão: ${transaction.description}`);
+            
+            if (confirm(`Tem certeza que deseja excluir "${transaction.description}"?`)) {
+                log('Usuário confirmou a exclusão');
+                // Aqui seria executada a exclusão real
+            } else {
+                log('Usuário cancelou a exclusão');
+            }
+        }
+
+        function addTestData() {
+            log('Adicionando dados de teste...');
+            
+            const testCategories = [
+                { id: 'cat1', name: 'Alimentação', color: '#FF6B6B' },
+                { id: 'cat2', name: 'Transporte', color: '#4ECDC4' },
+                { id: 'cat3', name: 'Lazer', color: '#45B7D1' },
+                { id: 'cat4', name: 'Salário', color: '#96CEB4' }
+            ];
+
+            const testTransactions = [
+                {
+                    id: 'trans1',
+                    description: 'Almoço no restaurante',
+                    amount: 50.00,
+                    type: 'despesa',
+                    categoryId: 'cat1',
+                    date: new Date().toISOString().split('T')[0],
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'trans2',
+                    description: 'Salário mensal',
+                    amount: 3000.00,
+                    type: 'receita',
+                    categoryId: 'cat4',
+                    date: new Date().toISOString().split('T')[0],
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'trans3',
+                    description: 'Uber para o trabalho',
+                    amount: 25.50,
+                    type: 'despesa',
+                    categoryId: 'cat2',
+                    date: new Date().toISOString().split('T')[0],
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(testCategories));
+            localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(testTransactions));
+            
+            log('Dados de teste adicionados com sucesso');
+            checkData();
+            createTransactionTable();
+        }
+
+        // Event listeners
+        document.getElementById('edit-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            log('Formulário submetido');
+            
+            const formData = {
+                description: document.getElementById('edit-description').value,
+                amount: parseFloat(document.getElementById('edit-amount').value),
+                date: document.getElementById('edit-date').value,
+                categoryId: document.getElementById('edit-category').value,
+                type: currentType
+            };
+            
+            log('Dados do formulário:');
+            log(JSON.stringify(formData, null, 2));
+            
+            // Simular salvamento
+            if (currentEditingTransaction) {
+                log(`Atualizando transação ID: ${currentEditingTransaction.id}`);
+            } else {
+                log('Criando nova transação');
+            }
+            
+            closeModal();
+        });
+
+        // Fechar modal ao clicar fora
+        document.getElementById('edit-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Inicializar
+        window.onload = function() {
+            log('Página de debug carregada');
+            checkData();
+        };
+
+        // Capturar erros
+        window.onerror = function(message, source, lineno, colno, error) {
+            log(`ERRO: ${message} em ${source}:${lineno}`);
+            return false;
+        };
+    </script>
+</body>
+</html>

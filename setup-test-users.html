@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Test Users - Gestor Financeiro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Setup Test Users</h1>
+        <p>Este script criará usuários de teste no localStorage do navegador para os testes automatizados.</p>
+        
+        <div class="user-info">
+            <h3>Usuário 1:</h3>
+            <p><strong>Email:</strong> user@example.com</p>
+            <p><strong>Senha:</strong> correct_password</p>
+        </div>
+        
+        <div class="user-info">
+            <h3>Usuário 2:</h3>
+            <p><strong>Email:</strong> testuser@example.com</p>
+            <p><strong>Senha:</strong> TestPassword123!</p>
+        </div>
+        
+        <button onclick="setupTestUsers()">Criar Usuários de Teste</button>
+        <button onclick="clearStorage()">Limpar LocalStorage</button>
+        <button onclick="checkStorage()">Verificar LocalStorage</button>
+        
+        <div id="success" class="success"></div>
+        <div id="error" class="error"></div>
+        <div id="info" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        // Função para gerar UUID
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Função de hash de senha (mesma do storage.js)
+        function hashPassword(password) {
+            return btoa(password + 'salt_key_mvp');
+        }
+
+        // Categorias padrão
+        function getDefaultCategories() {
+            return [
+                { id: generateUUID(), name: 'Alimentação', type: 'expense', color: '#FF6B6B' },
+                { id: generateUUID(), name: 'Transporte', type: 'expense', color: '#4ECDC4' },
+                { id: generateUUID(), name: 'Moradia', type: 'expense', color: '#45B7D1' },
+                { id: generateUUID(), name: 'Saúde', type: 'expense', color: '#96CEB4' },
+                { id: generateUUID(), name: 'Educação', type: 'expense', color: '#FFEAA7' },
+                { id: generateUUID(), name: 'Lazer', type: 'expense', color: '#DDA0DD' },
+                { id: generateUUID(), name: 'Salário', type: 'income', color: '#00B894' },
+                { id: generateUUID(), name: 'Freelance', type: 'income', color: '#00CEC9' },
+                { id: generateUUID(), name: 'Investimentos', type: 'income', color: '#6C5CE7' }
+            ];
+        }
+
+        function setupTestUsers() {
+            try {
+                const users = {};
+                const allUserData = {};
+
+                // Usuário 1: para teste TC002
+                const userId1 = generateUUID();
+                const user1 = {
+                    id: userId1,
+                    name: 'Test User',
+                    email: 'user@example.com',
+                    password: hashPassword('correct_password'),
+                    createdAt: new Date().toISOString()
+                };
+                users['user@example.com'] = user1;
+                allUserData[userId1] = {
+                    transactions: [],
+                    categories: getDefaultCategories(),
+                    goals: [],
+                    recurringTransactions: []
+                };
+
+                // Usuário 2: para outros testes
+                const userId2 = generateUUID();
+                const user2 = {
+                    id: userId2,
+                    name: 'Test User',
+                    email: 'testuser@example.com',
+                    password: hashPassword('TestPassword123!'),
+                    createdAt: new Date().toISOString()
+                };
+                users['testuser@example.com'] = user2;
+                allUserData[userId2] = {
+                    transactions: [],
+                    categories: getDefaultCategories(),
+                    goals: [],
+                    recurringTransactions: []
+                };
+
+                // Salvar no localStorage
+                localStorage.setItem('financial_app_users', JSON.stringify(users));
+                localStorage.setItem('financial_app_user_data', JSON.stringify(allUserData));
+
+                showSuccess('Usuários de teste criados com sucesso!');
+                checkStorage();
+            } catch (error) {
+                showError('Erro ao criar usuários: ' + error.message);
+            }
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('financial_app_users');
+            localStorage.removeItem('financial_app_user_data');
+            localStorage.removeItem('financial_app_current_user');
+            showSuccess('LocalStorage limpo com sucesso!');
+            checkStorage();
+        }
+
+        function checkStorage() {
+            const users = localStorage.getItem('financial_app_users');
+            const userData = localStorage.getItem('financial_app_user_data');
+            const currentUser = localStorage.getItem('financial_app_current_user');
+            
+            let info = '<h3>Status do LocalStorage:</h3>';
+            
+            if (users) {
+                const parsedUsers = JSON.parse(users);
+                info += `<p><strong>Usuários:</strong> ${Object.keys(parsedUsers).length} encontrados</p>`;
+                Object.keys(parsedUsers).forEach(email => {
+                    info += `<p>- ${email} (${parsedUsers[email].name})</p>`;
+                });
+            } else {
+                info += '<p><strong>Usuários:</strong> Nenhum encontrado</p>';
+            }
+            
+            if (userData) {
+                const parsedData = JSON.parse(userData);
+                info += `<p><strong>Dados de usuário:</strong> ${Object.keys(parsedData).length} registros</p>`;
+            } else {
+                info += '<p><strong>Dados de usuário:</strong> Nenhum encontrado</p>';
+            }
+            
+            if (currentUser) {
+                info += `<p><strong>Usuário atual:</strong> ${currentUser}</p>`;
+            } else {
+                info += '<p><strong>Usuário atual:</strong> Nenhum</p>';
+            }
+            
+            document.getElementById('info').innerHTML = info;
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            document.getElementById('error').style.display = 'none';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            document.getElementById('success').style.display = 'none';
+        }
+
+        // Verificar status ao carregar a página
+        window.onload = function() {
+            checkStorage();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5174",
+  "executionArgs": {
+    "projectName": "gestor-financeiro",
+    "projectPath": "d:\\DEV\\Projetos em Testes\\gestor-financeiro\\gestor-financeiro",
+    "testIds": [],
+    "additionalInstruction": "Execute todos os testes automatizados do frontend para verificar funcionalidades de autenticação, transações, metas financeiras, dashboard e configurações",
+    "envs": {
+      "API_KEY": "sk-user-qGrg6kGZCdNlewssb3PJh05jFME2YcKvjv27yVfnD9QvCdGjb6OqdBC3ps-8IFfFqTY__2vNYpvU2AKwmYGIE13Q0MwW1yuHl524_jxad1HOqA1JrOqQggXFdM5jYsys2FE"
+    }
+  },
+  "proxy": "http://3479f01a-3af5-45a1-9ee4-7e1f2e303581:Gzn5OLuAKIIY08Br01qNaKMcwGX8ipcs@tun.testsprite.com:8080"
+}

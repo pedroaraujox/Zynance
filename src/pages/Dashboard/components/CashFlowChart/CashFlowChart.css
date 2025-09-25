@@ -1,0 +1,16 @@
+/* Arquivo: src/pages/Dashboard/components/CashFlowChart/CashFlowChart.css (VERSÃO ATUALIZADA) */
+.cashflow-chart-container {
+  background-color: var(--color-card-bg); /* Fundo do card escuro */
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: var(--shadow-medium);
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 2rem;
+}

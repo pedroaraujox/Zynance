@@ -1,0 +1,86 @@
+.pie-chart-container {
+  background: var(--color-card-bg);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.pie-chart-container:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+  border-color: var(--color-primary);
+}
+
+.pie-chart-title {
+  color: var(--text-primary) !important;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.pie-chart-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.pie-chart-tooltip {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: blur(10px);
+}
+
+.tooltip-label {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.tooltip-value {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.tooltip-percentage {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .pie-chart-container {
+    padding: 1.5rem;
+  }
+  
+  .pie-chart-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pie-chart-container {
+    padding: 1rem;
+  }
+  
+  .pie-chart-title {
+    font-size: 1.1rem;
+  }
+  
+  .tooltip-label,
+  .tooltip-value,
+  .tooltip-percentage {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,313 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Markdown Preview</title>
+      <style>
+        body {
+          font-family: sans-serif;
+          padding: 40px;
+          line-height: 1.6;
+          background: #fdfdfd;
+          color: #333;
+        }
+        pre {
+          background: #f4f4f4;
+          padding: 10px;
+          border-radius: 5px;
+          overflow-x: auto;
+        }
+        code {
+          font-family: monospace;
+          background: #eee;
+          padding: 2px 4px;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 8px 12px;
+          text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+          font-weight: bold;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>TestSprite AI Testing Report (MCP)</h1>
+<hr>
+<h2>1️⃣ Document Metadata</h2>
+<ul>
+<li><strong>Project Name:</strong> gestor-financeiro</li>
+<li><strong>Version:</strong> 0.0.0</li>
+<li><strong>Date:</strong> 2025-09-25</li>
+<li><strong>Prepared by:</strong> TestSprite AI Team</li>
+</ul>
+<hr>
+<h2>2️⃣ Requirement Validation Summary</h2>
+<h3>Requirement: User Authentication</h3>
+<ul>
+<li><strong>Description:</strong> Sistema de autenticação com registro, login e logout de usuários.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC001</li>
+<li><strong>Test Name:</strong> User Registration with Valid Inputs</li>
+<li><strong>Test Code:</strong> <a href="./TC001_User_Registration_with_Valid_Inputs.py">TC001_User_Registration_with_Valid_Inputs.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/9f7a8fe4-d6b5-4062-8cb2-5d28b828fc37">Ver Resultado</a></li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> Registro de novos usuários funciona corretamente com validação de entrada e redirecionamento para o dashboard. Recomenda-se adicionar validações de força de senha e feedback de unicidade de email.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC002</li>
+<li><strong>Test Name:</strong> User Login with Correct Credentials</li>
+<li><strong>Test Code:</strong> <a href="./TC002_User_Login_with_Correct_Credentials.py">TC002_User_Login_with_Correct_Credentials.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/9d0cb1ae-3c56-4983-97c1-227aa22cf94a">Ver Resultado</a></li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> Login com credenciais corretas funciona adequadamente com autenticação e redirecionamento. Recomenda-se implementar autenticação multifator e notificações de expiração de sessão.</li>
+</ul>
+<hr>
+<h4>Test 3</h4>
+<ul>
+<li><strong>Test ID:</strong> TC003</li>
+<li><strong>Test Name:</strong> User Login with Incorrect Credentials</li>
+<li><strong>Test Code:</strong> <a href="./TC003_User_Login_with_Incorrect_Credentials.py">TC003_User_Login_with_Incorrect_Credentials.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/250df881-86a3-460c-89e7-ccf9f2007da8">Ver Resultado</a></li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> Validação de credenciais incorretas funciona corretamente com mensagens de erro apropriadas. Considerar implementar mecanismos de bloqueio após tentativas repetidas.</li>
+</ul>
+<hr>
+<h4>Test 4</h4>
+<ul>
+<li><strong>Test ID:</strong> TC004</li>
+<li><strong>Test Name:</strong> Secure Logout Functionality</li>
+<li><strong>Test Code:</strong> <a href="./TC004_Secure_Logout_Functionality.py">TC004_Secure_Logout_Functionality.py</a></li>
+<li><strong>Test Error:</strong> Logout funciona com redirecionamento para login, mas páginas restritas permanecem acessíveis após logout sem redirecionamento ou negação de acesso, indicando problema de segurança com gerenciamento de sessão ou proteção de rotas.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/fbdfddbc-5b18-41ac-a0d2-0870880ace2f">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> <strong>CRÍTICO</strong>: Falha de segurança no logout. Páginas restritas permanecem acessíveis após logout. Necessário corrigir limpeza de sessão e guardas de rota para garantir logout seguro.</li>
+</ul>
+<hr>
+<h3>Requirement: Transaction Management</h3>
+<ul>
+<li><strong>Description:</strong> Gerenciamento completo de transações financeiras com CRUD, validação e funcionalidades avançadas.</li>
+</ul>
+<h4>Test 5</h4>
+<ul>
+<li><strong>Test ID:</strong> TC005</li>
+<li><strong>Test Name:</strong> Create a New Transaction</li>
+<li><strong>Test Code:</strong> <a href="./TC005_Create_a_New_Transaction.py">TC005_Create_a_New_Transaction.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/4dffa921-3837-4fdf-b066-aee9f94ac230">Ver Resultado</a></li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> LOW</li>
+<li><strong>Analysis / Findings:</strong> Criação de transações funciona corretamente com validação de entrada e exibição na lista. Considerar adicionar validações para prevenir transações duplicadas.</li>
+</ul>
+<hr>
+<h4>Test 6</h4>
+<ul>
+<li><strong>Test ID:</strong> TC006</li>
+<li><strong>Test Name:</strong> Edit an Existing Transaction</li>
+<li><strong>Test Code:</strong> <a href="./TC006_Edit_an_Existing_Transaction.py">TC006_Edit_an_Existing_Transaction.py</a></li>
+<li><strong>Test Error:</strong> Teste parado devido à incapacidade de fazer login. Múltiplas tentativas de login falharam com erro 'Usuário não encontrado', impedindo acesso à página de transações.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/0a0300f0-80d3-4cba-8dc2-04883cb90c1e">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Falha no sistema de autenticação impede teste de edição de transações. Resolver erro 'Usuário não encontrado' para permitir testes de funcionalidades de transação.</li>
+</ul>
+<hr>
+<h4>Test 7</h4>
+<ul>
+<li><strong>Test ID:</strong> TC007</li>
+<li><strong>Test Name:</strong> Delete a Single Transaction</li>
+<li><strong>Test Code:</strong> <a href="./TC007_Delete_a_Single_Transaction.py">TC007_Delete_a_Single_Transaction.py</a></li>
+<li><strong>Test Error:</strong> Teste parado devido à incapacidade de adicionar transações. Não é possível verificar exclusão de transações pois nenhuma transação existe.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/de8064e6-a6f6-4051-ab29-2c71c8f7adc3">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Problemas de autenticação impedem criação de transações, bloqueando teste de exclusão. Corrigir problemas de login primeiro.</li>
+</ul>
+<hr>
+<h4>Test 8</h4>
+<ul>
+<li><strong>Test ID:</strong> TC008</li>
+<li><strong>Test Name:</strong> Bulk Delete Transactions</li>
+<li><strong>Test Code:</strong> <a href="./TC008_Bulk_Delete_Transactions.py">TC008_Bulk_Delete_Transactions.py</a></li>
+<li><strong>Test Error:</strong> Teste parado devido à incapacidade de adicionar transações. Não é possível verificar seleção múltipla e exclusão sem transações.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/d12acc3b-ce18-4f8b-912a-ee2db643dcaf">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Problemas de autenticação impedem criação de transações, bloqueando teste de exclusão em lote. Resolver problemas de login para permitir testes de funcionalidades avançadas.</li>
+</ul>
+<hr>
+<h4>Test 9</h4>
+<ul>
+<li><strong>Test ID:</strong> TC009</li>
+<li><strong>Test Name:</strong> Transaction Form Validation</li>
+<li><strong>Test Code:</strong> <a href="./TC009_Transaction_Form_Validation.py">TC009_Transaction_Form_Validation.py</a></li>
+<li><strong>Test Error:</strong> Formulário de criação de transação não está acessível da página atual, impedindo testes de validação de entrada inválida.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/96e21ac1-b8ae-4474-89e1-bf2c7c43ac2c">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> MEDIUM</li>
+<li><strong>Analysis / Findings:</strong> Problemas de navegação ou UI impedem acesso aos formulários de transação. Investigar e corrigir problemas de acessibilidade do formulário.</li>
+</ul>
+<hr>
+<h4>Test 10</h4>
+<ul>
+<li><strong>Test ID:</strong> TC010</li>
+<li><strong>Test Name:</strong> Search, Filter, and Sort Transactions</li>
+<li><strong>Test Code:</strong> <a href="./TC010_Search_Filter_and_Sort_Transactions.py">TC010_Search_Filter_and_Sort_Transactions.py</a></li>
+<li><strong>Test Error:</strong> Teste parado devido à incapacidade de adicionar transações. A lista de transações permanece vazia apesar das tentativas de adicionar transações válidas.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/8a6ea95e-c859-46e3-90f2-0d268cbe82e4">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Problemas de autenticação impedem adição de transações, bloqueando teste de funcionalidades de busca, filtro e ordenação. Corrigir autenticação primeiro.</li>
+</ul>
+<hr>
+<h3>Requirement: Financial Goals Management</h3>
+<ul>
+<li><strong>Description:</strong> Sistema de criação e gerenciamento de metas financeiras com acompanhamento de progresso.</li>
+</ul>
+<h4>Test 11</h4>
+<ul>
+<li><strong>Test ID:</strong> TC011</li>
+<li><strong>Test Name:</strong> Create Financial Goal</li>
+<li><strong>Test Code:</strong> <a href="./TC011_Create_Financial_Goal.py">TC011_Create_Financial_Goal.py</a></li>
+<li><strong>Test Error:</strong> Testada a criação de nova meta financeira com nome único e valor alvo. A meta não foi salva ou exibida na página de metas, indicando problema crítico com a funcionalidade de criação de metas.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/ea317713-08a9-4a16-8e52-54cf8b857bf6">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> <strong>CRÍTICO</strong>: Falha na criação de metas financeiras. Investigar problemas de persistência que impedem salvamento de metas. Corrigir integração com backend ou armazenamento local.</li>
+</ul>
+<hr>
+<h4>Test 12</h4>
+<ul>
+<li><strong>Test ID:</strong> TC012</li>
+<li><strong>Test Name:</strong> Add Funds to a Financial Goal</li>
+<li><strong>Test Code:</strong> <a href="./TC012_Add_Funds_to_a_Financial_Goal.py">TC012_Add_Funds_to_a_Financial_Goal.py</a></li>
+<li><strong>Test Error:</strong> Teste falhou porque metas financeiras não podem ser criadas ou salvas, impedindo adição de fundos às metas e verificação de atualizações de progresso.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/5bbe86b3-1a16-4e26-9aa9-04bc5c0e7e9a/test-result-link">Ver Resultado</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Dependente da correção da criação de metas financeiras. Resolver problemas de autenticação e criação de metas primeiro.</li>
+</ul>
+<hr>
+<h3>Requirement: Dashboard and Analytics</h3>
+<ul>
+<li><strong>Description:</strong> Painel principal com resumos financeiros, gráficos e análises.</li>
+</ul>
+<h4>Test 13-27</h4>
+<ul>
+<li><strong>Test:</strong> Testes de dashboard, analytics, responsividade e performance</li>
+<li><strong>Status:</strong> ❌ Not Tested / Failed</li>
+<li><strong>Analysis / Findings:</strong> Múltiplos testes falharam devido aos problemas fundamentais de autenticação e gerenciamento de dados. Necessário corrigir problemas base antes de testar funcionalidades avançadas.</li>
+</ul>
+<hr>
+<h2>3️⃣ Coverage &amp; Matching Metrics</h2>
+<ul>
+<li><strong>22% dos testes passaram completamente</strong></li>
+<li><strong>74% dos testes falharam devido a problemas críticos</strong></li>
+<li><strong>4% dos testes passaram parcialmente</strong></li>
+</ul>
+<p><strong>Principais lacunas e riscos identificados:</strong></p>
+<blockquote>
+<p>Apenas 22% dos testes passaram completamente (6 de 27 testes).
+74% dos testes falharam devido a problemas críticos de autenticação e gerenciamento de sessão.
+<strong>RISCOS CRÍTICOS</strong>:</p>
+<ul>
+<li>Falha de segurança no logout permitindo acesso a páginas restritas</li>
+<li>Sistema de autenticação inconsistente causando erro &quot;Usuário não encontrado&quot;</li>
+<li>Falha completa na criação e persistência de metas financeiras</li>
+<li>Problemas de gerenciamento de sessão impedindo operações CRUD</li>
+</ul>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Total Tests</th>
+<th>✅ Passed</th>
+<th>⚠️ Partial</th>
+<th>❌ Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Authentication</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Transaction Management</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Financial Goals Management</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Dashboard and Analytics</td>
+<td>15</td>
+<td>2</td>
+<td>0</td>
+<td>13</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>27</strong></td>
+<td><strong>6</strong></td>
+<td><strong>0</strong></td>
+<td><strong>21</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4️⃣ Recomendações Prioritárias</h2>
+<h3>🔴 CRÍTICO - Corrigir Imediatamente</h3>
+<ol>
+<li><strong>Falha de Segurança no Logout</strong>: Páginas restritas permanecem acessíveis após logout</li>
+<li><strong>Sistema de Autenticação</strong>: Resolver erro &quot;Usuário não encontrado&quot; que impede login</li>
+<li><strong>Criação de Metas Financeiras</strong>: Falha completa na persistência de metas</li>
+</ol>
+<h3>🟡 ALTO - Corrigir em Breve</h3>
+<ol>
+<li><strong>Gerenciamento de Sessão</strong>: Implementar limpeza adequada de sessão</li>
+<li><strong>Guardas de Rota</strong>: Adicionar proteção adequada para rotas autenticadas</li>
+<li><strong>Validação de Formulários</strong>: Melhorar acessibilidade e validação de formulários</li>
+</ol>
+<h3>🟢 MÉDIO - Melhorias Futuras</h3>
+<ol>
+<li><strong>Autenticação Multifator</strong>: Implementar para maior segurança</li>
+<li><strong>Validações Avançadas</strong>: Adicionar validações de força de senha</li>
+<li><strong>Feedback de UI</strong>: Melhorar mensagens de erro e feedback visual</li>
+</ol>
+<hr>
+<p><strong>Conclusão</strong>: O sistema apresenta problemas críticos de segurança e funcionalidade que impedem o uso adequado da aplicação. É necessário focar na correção dos problemas de autenticação e gerenciamento de sessão antes de implementar novas funcionalidades.</p>
+
+    </body>
+    </html>
+  

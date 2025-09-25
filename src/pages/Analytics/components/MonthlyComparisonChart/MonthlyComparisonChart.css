@@ -1,0 +1,240 @@
+.monthly-comparison-chart {
+  padding: 1rem;
+}
+
+.chart-area {
+  position: relative;
+  height: 300px;
+  margin-bottom: 1.5rem;
+  background: var(--color-input-bg);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.chart-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+  opacity: 0.3;
+}
+
+.bars-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.month-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 80px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 240px;
+  margin-bottom: 0.5rem;
+}
+
+.bar {
+  position: relative;
+  width: 20px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.bar:hover {
+  opacity: 0.8;
+  transform: scaleY(1.05);
+}
+
+.income-bar {
+  background: linear-gradient(to top, var(--color-accent-positive), rgba(34, 197, 94, 0.8));
+}
+
+.expense-bar {
+  background: linear-gradient(to top, var(--color-accent-negative), rgba(239, 68, 68, 0.8));
+}
+
+.bar-value {
+  font-size: 0.7rem;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bar:hover .bar-value {
+  opacity: 1;
+}
+
+.month-label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.balance-indicator {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border);
+}
+
+.balance-indicator.positive {
+  color: var(--color-accent-positive);
+  border-color: var(--color-accent-positive);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.balance-indicator.negative {
+  color: var(--color-accent-negative);
+  border-color: var(--color-accent-negative);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem;
+  background: var(--color-input-bg);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.income-color {
+  background: var(--color-accent-positive);
+}
+
+.expense-color {
+  background: var(--color-accent-negative);
+}
+
+/* Animações */
+@keyframes barGrow {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--target-height);
+  }
+}
+
+.bar {
+  animation: barGrow 0.8s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chart-area {
+    height: 250px;
+  }
+  
+  .bars {
+    height: 190px;
+    gap: 2px;
+  }
+  
+  .bar {
+    width: 16px;
+  }
+  
+  .month-label {
+    font-size: 0.7rem;
+  }
+  
+  .balance-indicator {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+  }
+  
+  .chart-legend {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bars-container {
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+  
+  .chart-area {
+    height: 200px;
+  }
+  
+  .bars {
+    height: 140px;
+  }
+  
+  .bar {
+    width: 12px;
+  }
+  
+  .month-label {
+    font-size: 0.6rem;
+  }
+  
+  .balance-indicator {
+    display: none;
+  }
+  
+  .chart-legend {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

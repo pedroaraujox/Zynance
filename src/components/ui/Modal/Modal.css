@@ -1,0 +1,134 @@
+/* Arquivo: src/components/ui/Modal/Modal.css (VERSÃO MOBILE OTIMIZADA) */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-content {
+  background-color: var(--color-card-bg);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--color-border);
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background-color: var(--color-card-bg);
+  z-index: 1;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.close-btn:hover {
+  background-color: var(--color-button-secondary-bg);
+  color: var(--color-text-primary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+/* Otimizações para mobile */
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: 1rem;
+    align-items: center;
+  }
+  
+  .modal-content {
+    width: calc(100% - 2rem);
+    max-width: none;
+    border-radius: 10px;
+    max-height: 85vh;
+    margin-top: 0;
+  }
+  
+  .modal-header {
+    padding: 1rem 1.25rem;
+  }
+  
+  .modal-title {
+    font-size: 1.1rem;
+  }
+  
+  .close-btn {
+    font-size: 1.25rem;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  
+  .modal-body {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-backdrop {
+    padding: 0.5rem;
+    align-items: center;
+  }
+  
+  .modal-content {
+    width: calc(100% - 1rem);
+    border-radius: 8px;
+    max-height: 90vh;
+  }
+  
+  .modal-header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .modal-title {
+    font-size: 1rem;
+  }
+  
+  .close-btn {
+    font-size: 1.1rem;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  
+  .modal-body {
+    padding: 0.75rem 1rem 1.25rem;
+  }
+}
